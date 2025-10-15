@@ -1,0 +1,171 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    color: #2c3e50;
+    background-color: #F4991A;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    width: 100%;
+}
+
+.section-bordered {
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    margin: 40px 0;
+    padding: 40px;
+    border: 1px solid #e9ecef;
+}
+
+.section-title {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-title h2 {
+    color: #0088a3;
+    font-size: 32px;
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(90deg, #0088a3, #d4af37);
+    border-radius: 2px;
+}
+
+.section-content {
+    margin-bottom: 60px;
+    text-align: center;
+}
+
+.section-content:last-child {
+    margin-bottom: 0;
+}
+
+.section-content h3 {
+    color: #2c3e50;
+    font-size: 24px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.section-content p {
+    color: #7f8c8d;
+    font-size: 16px;
+    margin-bottom: 30px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.8;
+}
+
+/* 新增：卡片网格的flexbox布局 */
+.cards {
+    display: flex;
+    flex-wrap: wrap; /* 让卡片自动换行 */
+    gap: 20px; /* 卡片之间的间距 */
+    justify-content: center; /* 卡片居中对齐 */
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+/* 新增：单个卡片的flexbox样式 */
+.card {
+    display: flex;
+    flex-direction: column; /* 垂直排列内容 */
+    flex-basis: 250px; /* 基础宽度 */
+    flex-grow: 1; /* 自动填充空间 */
+    max-width: 300px; /* 最大宽度限制 */
+    background: #f9f9f9;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover; /* 保持图片比例并填充容器 */
+}
+
+.card h3 {
+    padding: 15px;
+    margin-bottom: 0;
+    flex-grow: 1; /* 让标题区域填充剩余空间 */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.survey-container {
+    text-align: center;
+}
+
+.survey-container h2 {
+    color: #0088a3;
+    margin-bottom: 20px;
+    font-size: 24px;
+    position: relative;
+    display: inline-block;
+}
+
+.survey-container h2::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60px;
+    height: 3px;
+    background-color: #d4af37;
+    border-radius: 3px;
+}
+
+.survey-container p {
+    color: #7f8c8d;
+    margin-bottom: 30px;
+    line-height: 1.8;
+}
+
+iframe {
+    border-radius: 4px;
+    border: 1px solid #eee;
+}
+
+.section-bordered {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 按钮容器使用flex布局 */
+.btn-container {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}

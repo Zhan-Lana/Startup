@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en"> 
+<head>
+    <meta charset="utf-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <meta name="description" content="Long Trip - Travel app for French travelers in China"> 
+    <title>Long Trip</title>
+    
+    <!-- 引入字体和图标 -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,700;1,400&family=Roboto:ital,wght@0,400;0,700;1,400&display=swap">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- 引用所有CSS文件 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components/container.css">
+    <link rel="stylesheet" href="css/components/banner.css">
+    <link rel="stylesheet" href="css/components/card.css">
+    <link rel="stylesheet" href="css/components/avatar.css">
+    <link rel="stylesheet" href="css/components/button.css">
+    
+    <style>
+        /* 新增样式：悬浮反馈按钮 */
+        .floating-feedback {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background-color: #2C3E50;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            transition: transform 0.3s;
+        }
+        
+        .floating-feedback:hover {
+            transform: scale(1.1);
+        }
+        
+        /* 加载状态样式 */
+        .loading-indicator {
+            text-align: center;
+            padding: 20px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Banner区域 -->
+    <div id="home" class="banner section-bordered">
+       <div class="container">
+            <h1>Long Trip</h1>
+            <img src="image/background2.png" alt="logo" class="avatar">
+            <h2>An app designed for travelers who enjoy independent travel when visiting China.</h2>
+            <p>Discover China your way with our comprehensive travel companion</p> 
+            <a href="#features" class="btn-blue">Explore Features</a>
+            <a href="#survey" class="btn-outline">Give Feedback</a>
+        </div>
+    </div>
+    
+    <!-- 所有内容包裹在container中 -->
+    <div class="container">
+        <!-- 特性介绍部分 -->
+        <section id="features" class="features section-bordered">
+            <div class="section-title">
+                <h2>App Features</h2>
+            </div>
+            
+            <!-- Avatar组件 -->
+            <div class="section-content">
+                <h3>User Profiles</h3>
+                <p>Create and customize your traveler profile to enhance your experience</p>
+                <img src="https://picsum.photos/200/200?random=1" alt="User Profile" class="avatar">
+            </div>
+
+            <!-- Button组件 -->
+            <div class="section-content">
+                <h3>Origins</h3>
+                <p>The loong is a mythical creature in Chinese mythology,<br> capable of soaring through clouds and bringing good fortune. <br>The Blue Lotus from The Adventures of Tintin sparked some ideas for our startup.<br>With the dragon's blessing accompanying you,<br> your journey through China is sure to be smooth sailing.<br>Also, looking forward to you reading The Blue Lotus.</p>
+                <img src="image/tintin.jpg" alt="loong" style="width: 40%; border: 2px solid var(--gold); border-radius: 40px; padding: 5px;">
+                <br>
+                <br>
+                <a href="https://www.tintin.com/fr/albums/le-lotus-bleu" class="btn-blue" target="_blank">Reading Tintin</a>
+                <a href="#survey" class="btn-outline open-typeform">Qestionnaire</a>
+            </div>
+
+            <!-- 卡片区域 -->
+            <div class="section-content">
+                <h3>Key Functions</h3>
+                <p>On this map-based interactive website, you can connect with fellow countrymen abroad and record your travel routes and itineraries to preserve cherished memories.      
+                </p>
+                <div class="cards">
+                    <div class="card">
+                        <img src="image/fuc10.jpg" alt="Translation Feature">
+                        <h3>Restaurant Food Recommendations</h3>  
+                    </div>
+                    
+                    <div class="card">
+                        <img src="image/fuc1.1.png" alt="Maps Feature">
+                        <h3>Offline Maps & transportation</h3>  
+                    </div>
+
+                    <div class="card">
+                        <img src="image/fuc2.jpg" alt="Recommendations Feature">
+                        <h3>Community Interaction and Social Networking</h3>  
+                    </div>
+
+                    <div class="card">
+                        <img src="image/fuc3.jpg" alt="Transport Feature">
+                        <h3>Capture Memorable Travel Experiences</h3>  
+                    </div>
+                </div>
+                
+                <!-- 新增：功能反馈按钮 -->
+                <div style="margin-top: 30px; text-align: center;">
+                    <p>Have ideas to improve these features? Let us know!</p>
+                    <button class="btn-outline open-typeform">Share Your Thoughts</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- 调查问卷部分 -->
+    <div id="survey" class="container">
+        <div class="survey-container section-bordered">
+            <!-- 问卷封面 -->
+            <div id="survey-cover" class="survey-section">
+                <h2>Help Us Improve Long Trip</h2>
+                <p style="font-size: 18px; margin: 30px 0;">We value your feedback to improve our app.<br>Votre retour est précieux pour améliorer notre application.</p>
+                <button id="start-survey" class="btn-blue open-typeform">Take the survey</button>
+            </div>
+
+            <!-- 问卷内容（默认隐藏） -->
+            <div id="survey-content" class="survey-section" style="display: none;">
+                <!-- 加载状态提示 -->
+                <div class="loading-indicator">
+                    <i class="fas fa-spinner fa-spin"></i> Loading survey...
+                </div>
+                
+                <!-- 嵌入Typeform问卷 -->
+                <iframe 
+                    src="https://form.typeform.com/to/YuxeCjC7" 
+                    width="100%" 
+                    height="600px" 
+                    frameborder="0" 
+                    style="border: 0;" 
+                    allowfullscreen 
+                    title="Long Trip Survey"
+                    onload="document.querySelector('.loading-indicator').style.display = 'none'">
+                </iframe>
+                <p style="margin-top: 20px; font-size: 14px;">Powered by Typeform</p>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 关于我们部分 -->
+    <div id="about" class="container">
+        <section class="section-content section-bordered">
+            <div class="section-title">
+                <h2>About Long Trip</h2>
+            </div>
+            <p>Long Trip is designed specifically for travelers exploring China independently. Our mission is to break down language barriers and cultural differences, making your journey smoother and more enjoyable.</p>
+            <p>Whether you're exploring bustling cities like Beijing and Shanghai or venturing into rural areas, our app provides the tools you need for an unforgettable experience.</p>
+            <a href="#home" class="btn-blue" style="margin-top: 20px; display: inline-block;">Back to Top</a>
+        </section>
+    </div>
+    
+    <!-- 新增：悬浮反馈按钮 -->
+    <button class="floating-feedback open-typeform" title="Give Feedback">
+        <i class="fas fa-comment-dots"></i>
+    </button>
+
+    <!-- JavaScript功能 -->
+    <script>
+        // 获取所有打开Typeform的按钮
+        const typeformButtons = document.querySelectorAll('.open-typeform');
+        const surveyCover = document.getElementById('survey-cover');
+        const surveyContent = document.getElementById('survey-content');
+
+        // 为所有相关按钮添加点击事件
+        typeformButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // 显示问卷内容区域
+                surveyCover.style.display = 'none';
+                surveyContent.style.display = 'block';
+                
+                // 显示加载状态
+                document.querySelector('.loading-indicator').style.display = 'block';
+                
+                // 滚动到问卷区域
+                surveyContent.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+    </script>
+</body>
+</html>
+    
